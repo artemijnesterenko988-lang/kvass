@@ -53,7 +53,67 @@ function addAccountPanel(user) {
     if (error) setMessage(error.message, true);
     else { panel.remove(); form.hidden = false; setMessage("Signed out."); }
   });
-  panel.append(heading, email, status, signOut);
+  panel.append(heading, email, status);
+  const mfaBox = document.createElement("div");
+  mfaBox.style.cssText = "margin:14px 0;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px";
+  const mfaTitle = document.createElement("strong");
+  mfaTitle.textContent = "Two-factor authentication (TOTP)";
+  const mfaText = document.createElement("p");
+  mfaText.textContent = "Add an authenticator app for an extra sign-in step.";
+  const mfaButton = document.createElement("button");
+  mfaButton.type = "button";
+  mfaButton.className = "btn btn-quiet";
+  mfaButton.textContent = "Set up 2FA";
+  mfaButton.addEventListener("click", async () => {
+    mfaButton.disabled = true;
+    try {
+      const { data: factors, error: listError } = await supabase.auth.mfa.listFactors();
+      if (listError) throw listError;
+      const verified = factors.totp?.find(factor => factor.status === "verified");
+      if (verified) {
+        mfaText.textContent = "A verified authenticator is already connected to this account.";
+        return;
+      }
+      const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", issuer: "KVAS Client", friendlyName: "KVAS Authenticator" });
+      if (error) throw error;
+      mfaText.textContent = "Scan this QR code with an authenticator app, then enter its 6-digit code. Secret: " + data.totp.secret;
+      const qr = document.createElement("img");
+      qr.alt = "Authenticator setup QR code";
+      qr.src = data.totp.qr_code;
+      qr.style.cssText = "display:block;max-width:180px;background:white;padding:8px;border-radius:8px;margin:10px 0";
+      const code = document.createElement("input");
+      code.inputMode = "numeric";
+      code.autocomplete = "one-time-code";
+      code.maxLength = 6;
+      code.placeholder = "6-digit code";
+      code.style.cssText = "display:block;margin:8px 0;padding:10px;border-radius:8px";
+      const verify = document.createElement("button");
+      verify.type = "button";
+      verify.className = "btn btn-primary";
+      verify.textContent = "Verify and enable 2FA";
+      verify.addEventListener("click", async () => {
+        verify.disabled = true;
+        try {
+          const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: data.id });
+          if (challengeError) throw challengeError;
+          const { error: verifyError } = await supabase.auth.mfa.verify({ factorId: data.id, challengeId: challenge.id, code: code.value.trim() });
+          if (verifyError) throw verifyError;
+          mfaText.textContent = "Two-factor authenticator successfully verified.";
+          qr.remove(); code.remove(); verify.remove();
+        } catch (error) {
+          mfaText.textContent = error.message || "Could not verify the code.";
+          verify.disabled = false;
+        }
+      });
+      mfaBox.append(qr, code, verify);
+    } catch (error) {
+      mfaText.textContent = error.message || "Could not start 2FA setup.";
+    } finally {
+      mfaButton.disabled = false;
+    }
+  });
+  mfaBox.append(mfaTitle, mfaText, mfaButton);
+  panel.append(mfaBox, signOut);
   form.hidden = true;
 
   (async () => {
@@ -155,6 +215,17 @@ resetButton.addEventListener("click", async () => {
 form?.appendChild(resetButton);
 
 if (supabase) {
+  supabase.auth.onAuthStateChange(async (event) => {
+    if (event === "PASSWORD_RECOVERY") {
+      const nextPassword = window.prompt("Enter a new password (at least 12 characters):");
+      if (!nextPassword || nextPassword.length < 12) {
+        setMessage("Password was not changed. Use at least 12 characters.", true);
+        return;
+      }
+      const { error } = await supabase.auth.updateUser({ password: nextPassword });
+      setMessage(error ? error.message : "Password successfully updated.", Boolean(error));
+    }
+  });
   supabase.auth.getSession().then(({ data, error }) => {
     if (error) setMessage("Could not restore your session.", true);
     if (data.session?.user) addAccountPanel(data.session.user);

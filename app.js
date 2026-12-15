@@ -21,12 +21,15 @@ function setMessage(text, isError = false) {
   message.dataset.state = isError ? "error" : "normal";
 }
 
-tabs.forEach(tab => tab.addEventListener("click", () => {
+tabs.forEach(tab => { tab.type = "button"; tab.addEventListener("click", () => {
   authMode = tab.dataset.tab;
   tabs.forEach(item => item.classList.toggle("active", item === tab));
   submit.innerHTML = authMode === "signin" ? 'Sign in <span>↗</span>' : 'Create account <span>↗</span>';
+  const passwordInput = document.getElementById("password");
+  if (passwordInput) passwordInput.autocomplete = authMode === "signup" ? "new-password" : "current-password";
+  if (submit) submit.disabled = false;
   setMessage(authMode === "signup" ? "Use a unique password with at least 12 characters." : "");
-}));
+}); });
 
 function addAccountPanel(user) {
   let panel = document.getElementById("kvasAccountPanel");

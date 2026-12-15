@@ -30,3 +30,92 @@ main,.topbar,.footer{position:relative;z-index:1}
 @keyframes wire-drift{from{transform:perspective(500px) rotateY(-17deg) rotateX(7deg) translate3d(0,0,0)}to{transform:perspective(500px) rotateY(-12deg) rotateX(11deg) translate3d(-10px,8px,0)}}
 @media(max-width:760px){.hero-account:after{right:-20%;top:0;width:100%;height:58%;opacity:.11}.brand-logo{width:30px;height:36px}.side-card-mark{width:90px;height:90px}.side-card-mark img{width:68px;height:82px}}
 @media(prefers-reduced-motion:reduce){.hero-account:after{animation:none}html{scroll-behavior:auto}}
+
+
+/* Authenticated KVAS Client workspace */
+.client-dashboard{min-height:calc(100vh - 82px);background:#090909;position:relative;z-index:2}
+.client-shell{width:min(1440px,100%);min-height:calc(100vh - 82px);margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);border-inline:1px solid #211d19}
+.client-sidebar{background:#0d0d0d;border-right:1px solid #28221e;padding:27px 17px 18px;display:flex;flex-direction:column;min-height:calc(100vh - 82px);position:sticky;top:82px;height:calc(100vh - 82px)}
+.client-brand{display:flex;align-items:center;gap:12px;padding:0 12px 30px;font:700 16px "Space Grotesk";letter-spacing:1.6px}
+.client-brand small{display:block;color:#888;font-size:9px;font-weight:400;letter-spacing:2px;margin-top:3px}
+.sidebar-label{font-size:9px;letter-spacing:1.8px;color:#625b55;padding:10px 12px 12px}
+.client-nav{display:grid;gap:5px}
+.client-nav-item{width:100%;display:flex;align-items:center;gap:12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#9d9791;text-align:left;padding:12px;font:500 12px "DM Sans";cursor:pointer;transition:.2s}
+.client-nav-item>span{width:18px;color:#9a6a4b;font-size:16px;text-align:center}
+.client-nav-item:hover{background:#171411;color:#fff}
+.client-nav-item.active{background:linear-gradient(90deg,#2a190f,#17110d);border-color:#59351f;color:#fff;box-shadow:inset 2px 0 #ff812f}
+.client-nav-item i{font-style:normal;margin-left:auto;font-size:8px;color:#ff9b54;letter-spacing:1px}
+.sidebar-bottom-label{margin-top:auto}
+.sidebar-profile{display:flex;align-items:center;gap:11px;padding:17px 9px 5px;border-top:1px solid #29231f;margin-top:12px;min-width:0}
+.sidebar-avatar{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:9px;background:#28180f;border:1px solid #653b23;color:#ff9a54;font:700 15px "Space Grotesk"}
+.sidebar-profile div:last-child{min-width:0}
+.sidebar-profile b,.sidebar-profile small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:145px}
+.sidebar-profile b{font-size:10px;color:#ddd}
+.sidebar-profile small{font-size:9px;color:#746d66;margin-top:4px}
+.client-main{min-width:0}
+.client-header{min-height:106px;border-bottom:1px solid #25211e;padding:23px clamp(22px,4vw,55px);display:flex;align-items:center;justify-content:space-between;gap:20px;background:#0b0b0bf2}
+.client-header h1{font:600 clamp(24px,3vw,34px)/1.1 "Space Grotesk";letter-spacing:-1.3px;margin:9px 0 0}
+.client-header-right{display:flex;align-items:center;gap:22px}
+.account-online{font-size:9px;letter-spacing:1.2px;color:#aaa}
+.account-online i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#75d69c;box-shadow:0 0 10px #75d69c;margin-right:7px}
+.client-signout{border:1px solid #3b3028;background:#15110e;color:#d9d0c8;padding:10px 13px;border-radius:7px;font:500 10px "DM Sans";cursor:pointer}
+.client-signout:hover{border-color:#b76534;color:#fff}
+.client-content{padding:clamp(20px,4vw,48px);max-width:1250px;margin:auto}
+.client-view{display:none;animation:clientFade .3s ease}
+.client-view.active{display:block}
+@keyframes clientFade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.welcome-banner{min-height:300px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;position:relative;overflow:hidden;padding:38px 42px;border:1px solid #5b3520;border-radius:15px;background:radial-gradient(ellipse at 75% 50%,#6b301a55,transparent 45%),linear-gradient(115deg,#21140d,#100e0c 68%,#1d100a)}
+.welcome-banner h2,.store-intro h2{font:600 clamp(39px,5vw,60px)/.98 "Space Grotesk";letter-spacing:-2.5px;margin:15px 0}
+.welcome-banner h2 em,.store-intro h2 em{font-style:normal;color:var(--orange)}
+.welcome-banner p,.store-intro p,.page-intro p{color:#aaa098;font-size:12px;line-height:1.7;max-width:390px}
+.store-cta{margin-top:14px;background:var(--orange);color:#160d08;border:0;border-radius:7px;padding:12px 15px;font:700 10px "DM Sans";cursor:pointer}
+.store-cta b{margin-left:18px}
+.welcome-wire{height:225px;position:relative;display:grid;place-items:center}
+.welcome-wire img{height:205px;width:100px;object-fit:contain;filter:drop-shadow(0 0 30px #ff8a3255);transform:rotate(8deg);z-index:1}
+.wire-ring{position:absolute;width:220px;height:150px;border:1px solid #ff9a5444;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 35px #ff762b18}
+.wire-ring:before,.wire-ring:after{content:"";position:absolute;inset:18px -24px;border:1px solid #ff9a5429;border-radius:50%;transform:rotate(45deg)}
+.wire-ring:after{transform:rotate(-55deg)}
+.client-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0}
+.client-stat,.client-panel{border:1px solid #2c2723;border-radius:10px;background:linear-gradient(145deg,#141311,#0d0d0d);padding:19px}
+.client-stat small,.client-stat b,.client-stat span{display:block}
+.client-stat small{font-size:8px;letter-spacing:1.3px;color:#8b8178}
+.client-stat b{font:600 29px "Space Grotesk";margin:10px 0 3px;color:#f5eee8}
+.client-stat span{font-size:9px;color:#756e68}
+.client-lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panel-heading h3,.client-panel h3{font:600 17px "Space Grotesk";margin:7px 0 12px}
+.tiny-status{font-size:8px;color:#8acb9e;letter-spacing:.8px}
+.client-panel>p{font-size:12px;color:#ddd}
+.client-panel .muted-line,.muted-line{color:#817a73;font-size:10px;line-height:1.7}
+.panel-arrow{color:var(--orange)}
+.inline-action{background:none;border:0;padding:5px 0;color:#ff9b54;font:600 10px "DM Sans";cursor:pointer}
+.store-intro{padding:10px 0 22px}
+.store-intro h2{font-size:50px}
+.store-categories{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #2a2520;padding-bottom:18px;margin-bottom:20px}
+.store-filter{border:1px solid #39312b;border-radius:6px;background:#111;color:#aaa;padding:9px 12px;font:500 10px "DM Sans";cursor:pointer}
+.store-filter.active,.store-filter:hover{background:#2b190f;border-color:#98532e;color:#fff}
+.store-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.catalog-card{border:1px solid #302923;border-radius:10px;background:linear-gradient(145deg,#171310,#0d0d0d);padding:18px;min-height:205px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.catalog-card:after{content:"";position:absolute;right:-30px;top:-35px;width:110px;height:110px;border:1px solid #ff8a3226;transform:rotate(45deg);box-shadow:0 0 25px #ff762b0c}
+.catalog-type{font-size:8px;letter-spacing:1.4px;color:#ff9b54}
+.catalog-card h3{font:600 16px "Space Grotesk";margin:15px 0 7px}
+.catalog-card p{color:#8e867f;font-size:10px;line-height:1.6;flex:1}
+.catalog-price{font:600 15px "Space Grotesk";color:#eee;margin-top:12px}
+.catalog-buy{margin-top:12px;border:1px solid #744328;background:#25170f;color:#ffad78;border-radius:6px;padding:9px;font:600 9px "DM Sans";cursor:not-allowed;opacity:.8}
+.catalog-empty{grid-column:1/-1;border:1px dashed #3b3028;border-radius:10px;padding:35px;text-align:center;color:#8f867f;font-size:11px}
+.page-intro{padding:8px 0 22px}
+.page-intro h2{font:600 42px "Space Grotesk";letter-spacing:-1.8px;margin:10px 0}
+.page-intro p{margin:0}
+.data-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #29231f}
+.data-row:last-child{border-bottom:0}
+.data-row b{font-size:11px;color:#eee}
+.data-row small{display:block;color:#81776f;font-size:9px;margin-top:5px}
+.data-badge{font-size:8px;color:#ffad78;border:1px solid #613a24;border-radius:5px;padding:6px 8px;white-space:nowrap}
+.download-tile{display:flex;align-items:center;gap:15px;padding:18px;border:1px solid #2d2823;border-radius:9px;margin:10px 0;background:#111}
+.download-icon{width:38px;height:38px;display:grid;place-items:center;background:#29180f;color:#ff9b54;border-radius:8px;font-size:18px}
+.download-tile b{font-size:11px}
+.download-tile p{font-size:9px;color:#827a73;margin:5px 0 0}
+.download-tile>span{margin-left:auto;font-size:8px;color:#b47a51;letter-spacing:1px}
+.settings-signout{margin-top:20px}
+@media(max-width:900px){.client-shell{grid-template-columns:205px minmax(0,1fr)}.client-stat-grid{grid-template-columns:repeat(2,1fr)}.store-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.client-dashboard{min-height:100vh}.client-shell{display:block;border:0}.client-sidebar{position:relative;top:auto;height:auto;min-height:0;padding:13px 15px;border-right:0;border-bottom:1px solid #29231f}.client-brand{padding:0 4px 12px}.client-sidebar .sidebar-label,.sidebar-profile{display:none}.client-nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.client-nav-item{width:auto;flex:none;padding:9px 10px;font-size:10px;gap:7px;white-space:nowrap}.client-nav-item>span{font-size:13px}.client-header{min-height:82px;padding:16px 18px}.client-header-right{gap:9px}.account-online{display:none}.client-signout{padding:9px;font-size:9px}.client-content{padding:17px}.welcome-banner{padding:25px 22px;grid-template-columns:1fr;min-height:0}.welcome-wire{position:absolute;right:-8px;bottom:2px;width:120px;height:150px;opacity:.55}.welcome-wire img{height:140px;width:65px}.wire-ring{width:130px;height:90px}.welcome-banner>div:first-child{position:relative;z-index:2}.welcome-banner h2{font-size:42px}.welcome-banner p{max-width:240px}.client-stat-grid{gap:8px}.client-stat{padding:14px}.client-stat b{font-size:24px}.client-lower-grid{grid-template-columns:1fr}.store-catalog{grid-template-columns:1fr}.store-intro h2{font-size:43px}.download-tile{align-items:flex-start}.download-tile>span{font-size:7px}.client-brand .brand-logo{width:28px;height:33px}}

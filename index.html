@@ -1,62 +1,17 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="KVAS Client — downloads, account management and creator marketplace.">
-  <title>KVAS Client — Official Platform</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="KVAS home"><span class="brand-mark">K</span><span>KVAS<span class="brand-light">CLIENT</span></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-    <nav id="nav">
-      <a href="#download">Download</a><a href="#management">Management</a><a href="#store">Store</a>
-      <a href="#account" class="nav-account">KVAS Account <span>↗</span></a>
-    </nav>
-  </header>
-  <main id="home">
-    <section class="hero hero-account wrap">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> THE OFFICIAL KVAS PLATFORM</div>
-        <h1>Create your<br><span>KVAS Account.</span></h1>
-        <p class="hero-lead">One account for your KVAS products, licenses, devices and creator content.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#account">Create account <span>↓</span></a><a class="btn btn-quiet" href="#download">Explore platform</a></div>
-        <div class="hero-foot"><span>ONE ACCOUNT</span><i></i><span>ALL KVAS PRODUCTS</span><i></i><span>YOUR INVENTORY</span></div>
-      </div>
-      <div class="hero-side-card">
-        <div class="side-card-mark">K</div>
-        <div class="eyebrow">KVAS ACCOUNT</div>
-        <h2>Your access<br>starts here.</h2>
-        <p>Create an account to manage your KVAS identity in one place.</p>
-        <a class="text-link" href="#account">Continue to registration <b>↓</b></a>
-      </div>
-    </section>
-    <section class="account-section" id="account"><div class="wrap account-grid"><div><div class="eyebrow">04 / YOUR IDENTITY</div><h2>One KVAS<br><span>Account.</span></h2><p>Use one account across KVAS products. Create your account or sign in below to manage your KVAS access.</p><div class="account-benefits"><span>✓ One account for all editions</span><span>✓ License and device management</span><span>✓ Purchases and inventory</span></div></div><div class="auth-card"><div class="auth-tabs"><button class="auth-tab" data-tab="signin">Sign in</button><button class="auth-tab active" data-tab="signup">Create account</button></div><form id="authForm"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" placeholder="you@example.com" required><label for="password">PASSWORD</label><input id="password" type="password" placeholder="Create a password (12+ characters)" minlength="12" autocomplete="new-password" required><button class="btn btn-primary auth-submit" type="submit" id="authSubmit">Create account <span>↗</span></button><p class="form-message" id="formMessage" role="status">Account services are not connected yet.</p></form><div class="auth-legal">By continuing, you agree to the KVAS platform terms and privacy policy.</div></div></div></section>
-    <section class="ticker"><div>ONE ACCOUNT <b>✳</b> ALL PRODUCTS <b>✳</b> CREATOR MARKETPLACE <b>✳</b> YOUR INVENTORY <b>✳</b> ONE ACCOUNT <b>✳</b> ALL PRODUCTS <b>✳</b></div></section>
-    <section class="section wrap" id="download">
-      <div class="section-head"><div><div class="eyebrow">01 / GET STARTED</div><h2>KVAS Client <span>Download</span></h2></div><p>Get the right edition for your setup. Product availability and release status will be shown here.</p></div>
-      <div class="product-grid">
-        <article class="product-card featured"><div class="card-top"><span class="tag">MOBILE</span><span class="card-index">01</span></div><div class="product-icon">◈</div><h3>Android Edition</h3><p>KVAS for Minecraft Java on Android launchers.</p><div class="card-bottom"><span>Mobile License</span><a href="#account">Details ↗</a></div></article>
-        <article class="product-card"><div class="card-top"><span class="tag tag-muted">DESKTOP</span><span class="card-index">02</span></div><div class="product-icon">▣</div><h3>PC Client</h3><p>The desktop edition of the KVAS client platform.</p><div class="card-bottom"><span>PC License</span><a href="#account">Details ↗</a></div></article>
-        <article class="product-card"><div class="card-top"><span class="tag tag-muted">CORE</span><span class="card-index">03</span></div><div class="product-icon">⌘</div><h3>KVAS Core</h3><p>Core product access and its associated license.</p><div class="card-bottom"><span>Core License</span><a href="#account">Details ↗</a></div></article>
-      </div>
-    </section>
-    <section class="management-band" id="management"><div class="wrap manage-inner"><div><div class="eyebrow">02 / CONTROL CENTER</div><h2>Everything in<br><span>one place.</span></h2><p>Manage your KVAS account, connected devices, product licenses, purchases and inventory from a single dashboard.</p><a class="text-link" href="#account">Go to KVAS Account <b>↗</b></a></div><div class="dashboard-preview"><div class="dash-top"><span>KVAS / MANAGEMENT</span><span class="online-dot">● ACCOUNT</span></div><div class="dash-user"><div class="avatar">K</div><div><b>Your account</b><small>Unified KVAS identity</small></div><span class="dash-arrow">↗</span></div><div class="dash-stats"><div><small>LICENSES</small><b>—</b></div><div><small>DEVICES</small><b>—</b></div><div><small>INVENTORY</small><b>—</b></div></div><div class="dash-note">Preview only · Sign in to manage your account</div></div></div></section>
-    <section class="section wrap" id="store"><div class="section-head"><div><div class="eyebrow">03 / COMMUNITY MARKET</div><h2>Made by creators.<br><span>Found in KVAS Store.</span></h2></div><p>Discover community configurations, models and cosmetic content from other creators.</p></div><div class="store-row"><div class="store-symbol">✳</div><div><h3>Creator Marketplace</h3><p>Explore creator content, purchases and downloadable items.</p></div><span class="coming">COMING SOON</span></div><div class="store-row"><div class="store-symbol">◇</div><div><h3>Your Inventory</h3><p>Keep purchased cosmetics and content connected to your account.</p></div><span class="coming">COMING SOON</span></div></section>
-
-  </main>
-  <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">K</span><span>KVAS<span class="brand-light">CLIENT</span></span></a><span>© 2026 KVAS Client. All rights reserved.</span><a href="#home">Back to top ↑</a></footer>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    window.KVAS_SUPABASE_URL = "https://oxxupsyezfmyhwbusqni.supabase.co";
-    window.KVAS_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uy7daZUMv0xtV6c8283PSw_A6m0aE9Q";
-  </script>
-  <script src="app.js"></script>
-</body></html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="description" content="KVAS Client — one account for KVAS products, licenses and devices."><title>KVAS Client — Official Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar"><a class="brand" href="#home" aria-label="KVAS home"><span class="brand-mark">K</span><span>KVAS<span class="brand-light">CLIENT</span></span></a><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" type="button">☰</button><nav id="nav"><a href="#account">Account</a><a href="#products">Products</a><a href="#store">Store</a><a href="#download">Download</a></nav></header>
+<main id="home">
+<section class="hero hero-account wrap"><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> THE OFFICIAL KVAS PLATFORM</div><h1>Create your<br><span>KVAS Account.</span></h1><p class="hero-lead">One account for your KVAS products, licenses, devices and creator content.</p><div class="hero-actions"><a class="btn btn-primary" href="#account">Create account <span>↓</span></a><a class="btn btn-quiet" href="#products">Explore products</a></div><div class="hero-foot"><span>ONE ACCOUNT</span><i></i><span>ALL KVAS PRODUCTS</span><i></i><span>YOUR INVENTORY</span></div></div><div class="hero-side-card"><div class="side-card-mark">K</div><div class="eyebrow">KVAS ACCOUNT</div><h2>Your access<br>starts here.</h2><p>Create an account to manage your KVAS identity in one place.</p><a class="text-link" href="#account">Continue to registration <b>↓</b></a></div></section>
+<section class="account-section" id="account"><div class="wrap account-grid"><div><div class="eyebrow">01 / YOUR IDENTITY</div><h2>One KVAS<br><span>Account.</span></h2><p>Create your account or sign in to manage your KVAS access, licenses and devices.</p><div class="account-benefits"><span>✓ One account for all editions</span><span>✓ License and device management</span><span>✓ Purchases and inventory</span></div></div><div class="auth-card" id="authCard"><div class="auth-tabs"><button class="auth-tab active" data-tab="signup" type="button">Create account</button><button class="auth-tab" data-tab="signin" type="button">Sign in</button></div><form id="authForm"><label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required><label for="password">PASSWORD</label><input id="password" name="password" type="password" placeholder="At least 12 characters" minlength="12" autocomplete="new-password" required><div id="confirmWrap"><label for="confirmPassword">CONFIRM PASSWORD</label><input id="confirmPassword" name="confirmPassword" type="password" placeholder="Repeat your password" minlength="12" autocomplete="new-password"></div><button class="btn btn-primary auth-submit" type="submit" id="authSubmit">Create account <span>↗</span></button><button class="text-link" id="forgotPassword" type="button" style="background:none;border:0;cursor:pointer">Forgot password?</button><p class="form-message" id="formMessage" role="status" aria-live="polite">Create your KVAS Account below.</p></form><div class="auth-legal">A confirmation email may be required before your first sign-in. Never share your password or license key.</div><div id="accountPanel" hidden></div></div></div></section>
+<section class="ticker"><div>ONE ACCOUNT <b>✳</b> ALL PRODUCTS <b>✳</b> CREATOR MARKETPLACE <b>✳</b> YOUR INVENTORY <b>✳</b> ONE ACCOUNT <b>✳</b> ALL PRODUCTS <b>✳</b></div></section>
+<section class="section wrap" id="products"><div class="section-head"><div><div class="eyebrow">02 / THE ECOSYSTEM</div><h2>One account.<br><span>Three products.</span></h2></div><p>Access depends on the license linked to your KVAS Account.</p></div><div class="product-grid">
+<article class="product-card featured"><div class="card-top"><span class="tag">MOBILE</span><span class="card-index">01</span></div><div class="product-icon">◈</div><h3>Android Edition</h3><p>KVAS for supported Minecraft Java setups on Android launchers.</p><div class="card-bottom"><span>Mobile License</span><a href="#account">Account ↗</a></div></article>
+<article class="product-card"><div class="card-top"><span class="tag tag-muted">DESKTOP</span><span class="card-index">02</span></div><div class="product-icon">▣</div><h3>PC Client</h3><p>Desktop edition of the KVAS client platform.</p><div class="card-bottom"><span>PC License · Planned</span><a href="#account">Account ↗</a></div></article>
+<article class="product-card"><div class="card-top"><span class="tag tag-muted">CORE</span><span class="card-index">03</span></div><div class="product-icon">⌘</div><h3>KVAS Core</h3><p>Core product access and its associated license.</p><div class="card-bottom"><span>Core License · Planned</span><a href="#account">Account ↗</a></div></article></div></section>
+<section class="management-band" id="store"><div class="wrap manage-inner"><div><div class="eyebrow">03 / KVAS STORE</div><h2>Community content.<br><span>Your inventory.</span></h2><p>Creator configurations, models and cosmetic content will be available through the KVAS Store after checkout and creator tools are completed.</p><a class="text-link" href="#account">Manage your account <b>↗</b></a></div><div class="dashboard-preview"><div class="dash-top"><span>KVAS / MANAGEMENT</span><span class="online-dot">● ACCOUNT</span></div><div class="dash-user"><div class="avatar">K</div><div><b>Your account</b><small>Unified KVAS identity</small></div><span class="dash-arrow">↗</span></div><div class="dash-stats"><div><small>LICENSES</small><b>—</b></div><div><small>DEVICES</small><b>—</b></div><div><small>INVENTORY</small><b>—</b></div></div><div class="dash-note">Account preview · Sign in to manage your account</div></div></div></section>
+<section class="section wrap" id="download"><div class="section-head"><div><div class="eyebrow">04 / DOWNLOADS</div><h2>Official KVAS <span>builds.</span></h2></div><p>Verified downloads and release notes will be published here when builds are ready.</p></div><div class="store-row"><div class="store-symbol">↓</div><div><h3>Android Edition</h3><p>Release package and installation instructions are not published yet.</p></div><span class="coming">IN DEVELOPMENT</span></div><div class="store-row"><div class="store-symbol">✳</div><div><h3>PC Client & Core</h3><p>Desktop releases will be announced here.</p></div><span class="coming">PLANNED</span></div></section>
+</main><footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">K</span><span>KVAS<span class="brand-light">CLIENT</span></span></a><span>© 2026 KVAS Client. All rights reserved.</span><a href="#home">Back to top ↑</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.KVAS_SUPABASE_URL="https://oxxupsyezfmyhwbusqni.supabase.co";window.KVAS_SUPABASE_PUBLISHABLE_KEY="sb_publishable_uy7daZUMv0xtV6c8283PSw_A6m0aE9Q";</script><script src="app.js"></script></body></html>

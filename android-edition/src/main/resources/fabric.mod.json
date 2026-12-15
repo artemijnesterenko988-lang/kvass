@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "kvas",
+  "version": "${version}",
+  "name": "KVAS Client",
+  "description": "KVAS Android Edition — Fabric client mod.",
+  "authors": ["KVAS"],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["gg.kvas.client.KvasClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

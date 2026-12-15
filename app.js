@@ -3,7 +3,7 @@ const menuToggle = document.getElementById("menuToggle");
 menuToggle?.addEventListener("click", () => nav.classList.toggle("open"));
 nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
 
-let authMode = "signin";
+let authMode = "signup";
 const tabs = document.querySelectorAll(".auth-tab");
 const submit = document.getElementById("authSubmit");
 const message = document.getElementById("formMessage");

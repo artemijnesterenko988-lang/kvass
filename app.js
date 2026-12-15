@@ -57,16 +57,39 @@ function addAccountPanel(user) {
   form.hidden = true;
 
   (async () => {
-    const [licenses, purchases, devices] = await Promise.all([
-      supabase.from("kvas_licenses").select("product_code,status,created_at,expires_at").order("created_at", { ascending: false }),
+    const [licenseResult, purchases, devices] = await Promise.all([
+      supabase.functions.invoke("kvas-license", { body: { action: "list" } }),
       supabase.from("kvas_purchases").select("product_code,status,amount_minor,currency,created_at").order("created_at", { ascending: false }),
       supabase.from("kvas_devices").select("device_label,product_code,last_seen_at,revoked_at").is("revoked_at", null)
     ]);
+    const licenses = licenseResult.data?.licenses || [];
     const summary = document.createElement("p");
-    const count = (result) => result.error ? "—" : String(result.data?.length ?? 0);
-    summary.textContent = "Licenses: " + count(licenses) + " · Purchases: " + count(purchases) + " · Devices: " + count(devices);
+    summary.textContent = "Licenses: " + (licenseResult.error ? "—" : String(licenses.length)) +
+      " · Purchases: " + (purchases.error ? "—" : String(purchases.data?.length ?? 0)) +
+      " · Devices: " + (devices.error ? "—" : String(devices.data?.length ?? 0));
     status.replaceWith(summary);
-    if (licenses.error || purchases.error || devices.error) {
+    for (const license of licenses) {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:10px";
+      const label = document.createElement("span");
+      label.textContent = license.product_code.toUpperCase() + " · " + license.status.toUpperCase();
+      const key = document.createElement("code");
+      key.textContent = license.key || (license.key_prefix + "••••");
+      row.append(label, key);
+      if (license.key) {
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "text-link";
+        copy.textContent = "Copy key";
+        copy.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(license.key); copy.textContent = "Copied"; }
+          catch { copy.textContent = "Copy unavailable"; }
+        });
+        row.append(copy);
+      }
+      panel.insertBefore(row, signOut);
+    }
+    if (licenseResult.error || purchases.error || devices.error) {
       const note = document.createElement("p");
       note.textContent = "Some account sections are not available yet. Your sign-in is active.";
       panel.insertBefore(note, signOut);

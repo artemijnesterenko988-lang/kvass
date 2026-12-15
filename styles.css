@@ -119,3 +119,104 @@ main,.topbar,.footer{position:relative;z-index:1}
 .settings-signout{margin-top:20px}
 @media(max-width:900px){.client-shell{grid-template-columns:205px minmax(0,1fr)}.client-stat-grid{grid-template-columns:repeat(2,1fr)}.store-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.client-dashboard{min-height:100vh}.client-shell{display:block;border:0}.client-sidebar{position:relative;top:auto;height:auto;min-height:0;padding:13px 15px;border-right:0;border-bottom:1px solid #29231f}.client-brand{padding:0 4px 12px}.client-sidebar .sidebar-label,.sidebar-profile{display:none}.client-nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.client-nav-item{width:auto;flex:none;padding:9px 10px;font-size:10px;gap:7px;white-space:nowrap}.client-nav-item>span{font-size:13px}.client-header{min-height:82px;padding:16px 18px}.client-header-right{gap:9px}.account-online{display:none}.client-signout{padding:9px;font-size:9px}.client-content{padding:17px}.welcome-banner{padding:25px 22px;grid-template-columns:1fr;min-height:0}.welcome-wire{position:absolute;right:-8px;bottom:2px;width:120px;height:150px;opacity:.55}.welcome-wire img{height:140px;width:65px}.wire-ring{width:130px;height:90px}.welcome-banner>div:first-child{position:relative;z-index:2}.welcome-banner h2{font-size:42px}.welcome-banner p{max-width:240px}.client-stat-grid{gap:8px}.client-stat{padding:14px}.client-stat b{font-size:24px}.client-lower-grid{grid-template-columns:1fr}.store-catalog{grid-template-columns:1fr}.store-intro h2{font-size:43px}.download-tile{align-items:flex-start}.download-tile>span{font-size:7px}.client-brand .brand-logo{width:28px;height:33px}}
+
+
+/* KVAS Client visual refinement — animated wireframe workspace */
+.client-dashboard{
+  --client-orange:#ff873d;
+  --client-line:rgba(255,137,68,.22);
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 74% 12%,rgba(126,55,23,.16),transparent 36%),
+    radial-gradient(ellipse at 8% 82%,rgba(91,43,20,.10),transparent 32%),
+    #080909;
+}
+.client-dashboard:before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:-18%;right:-18%;top:12%;height:100%;
+  background-image:
+    linear-gradient(rgba(255,145,78,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,145,78,.16) 1px,transparent 1px),
+    linear-gradient(30deg,transparent 49.75%,rgba(255,145,78,.12) 50%,transparent 50.25%),
+    linear-gradient(150deg,transparent 49.75%,rgba(255,145,78,.12) 50%,transparent 50.25%);
+  background-size:42px 42px,42px 42px,170px 170px,170px 170px;
+  transform:perspective(620px) rotateX(57deg) scale(1.35);
+  transform-origin:center top;
+  opacity:.22;
+  mask-image:linear-gradient(to bottom,transparent 0%,black 22%,black 72%,transparent 100%);
+  animation:kvas-wire-travel 26s linear infinite;
+}
+.client-dashboard:after{
+  content:"";position:absolute;z-index:0;pointer-events:none;left:0;right:0;top:-35%;height:34%;
+  background:linear-gradient(180deg,transparent,rgba(255,132,63,.055),rgba(255,132,63,.12),transparent);
+  filter:blur(8px);animation:kvas-scan 13s ease-in-out infinite;
+}
+.client-shell{position:relative;z-index:1;backdrop-filter:blur(1px)}
+.client-sidebar{background:rgba(10,11,11,.88);backdrop-filter:blur(18px);border-right-color:rgba(255,255,255,.075)}
+.client-header{background:rgba(10,11,11,.76);backdrop-filter:blur(18px);border-bottom-color:rgba(255,255,255,.075)}
+.client-content{position:relative}
+.client-view.active{animation:kvas-view-enter .48s cubic-bezier(.2,.8,.2,1) both}
+.client-shell{animation:kvas-shell-enter .65s cubic-bezier(.16,1,.3,1) both}
+.client-header h1{letter-spacing:-1.6px}
+.eyebrow{font-size:9px;letter-spacing:2px}
+.client-stat,.client-panel,.catalog-card,.download-tile{
+  background:linear-gradient(145deg,rgba(24,22,20,.88),rgba(12,13,13,.86));
+  border-color:rgba(255,255,255,.09);
+  box-shadow:0 12px 36px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.025);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s,background .28s;
+}
+.client-stat:hover,.client-panel:hover,.catalog-card:hover,.download-tile:hover{
+  transform:translateY(-3px);border-color:rgba(255,139,70,.34);
+  box-shadow:0 18px 42px rgba(0,0,0,.25),0 0 28px rgba(255,116,43,.055);
+}
+.welcome-banner{
+  min-height:320px;border-color:rgba(255,139,70,.3);
+  background:
+    linear-gradient(115deg,rgba(32,21,15,.96),rgba(12,13,13,.92) 68%,rgba(30,16,10,.94)),
+    repeating-linear-gradient(0deg,transparent 0 34px,rgba(255,146,78,.035) 35px),
+    repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,146,78,.035) 35px);
+  box-shadow:0 24px 80px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.045);
+}
+.welcome-banner:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;
+  background-image:linear-gradient(32deg,transparent 49.7%,rgba(255,154,91,.38) 50%,transparent 50.3%),linear-gradient(148deg,transparent 49.7%,rgba(255,154,91,.25) 50%,transparent 50.3%);
+  background-size:180px 180px,220px 220px;
+  mask-image:radial-gradient(ellipse at 75% 48%,black,transparent 68%);
+}
+.welcome-banner>div{position:relative;z-index:1}
+.welcome-wire img{filter:drop-shadow(0 0 22px rgba(255,132,48,.48)) drop-shadow(0 20px 30px #000)}
+.wire-ring{border-color:rgba(255,147,83,.32);box-shadow:0 0 42px rgba(255,118,43,.12),inset 0 0 35px rgba(255,118,43,.04);animation:kvas-orbit 22s linear infinite}
+.wire-ring:before{border-color:rgba(255,147,83,.2)}
+.wire-ring:after{border-color:rgba(255,147,83,.14)}
+.client-nav-item{position:relative;overflow:hidden;transition:background .22s,border-color .22s,color .22s,transform .22s}
+.client-nav-item:after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(100deg,transparent,rgba(255,139,70,.08),transparent);transform:translateX(-100%);transition:transform .45s,opacity .2s}
+.client-nav-item:hover:after{opacity:1;transform:translateX(100%)}
+.client-nav-item.active{background:linear-gradient(100deg,rgba(77,42,24,.68),rgba(25,20,17,.88));border-color:rgba(255,137,68,.25);box-shadow:inset 2px 0 var(--client-orange),0 0 22px rgba(255,118,43,.045)}
+.client-nav-item:active,.store-cta:active,.client-signout:active{transform:scale(.985)}
+.store-cta{box-shadow:0 7px 25px rgba(255,118,43,.17);transition:transform .2s,box-shadow .2s,background .2s}
+.store-cta:hover{transform:translateY(-2px);background:#ffa064;box-shadow:0 12px 32px rgba(255,118,43,.25)}
+.store-filter{transition:all .22s}
+.store-filter.active{box-shadow:0 0 20px rgba(255,118,43,.08)}
+.catalog-card{min-height:220px}
+.catalog-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.26;background:linear-gradient(135deg,rgba(255,139,70,.12),transparent 45%),repeating-linear-gradient(0deg,transparent 0 27px,rgba(255,145,78,.04) 28px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(255,145,78,.04) 28px)}
+.catalog-card>*{position:relative;z-index:1}
+.client-stat b{font-variant-numeric:tabular-nums}
+.data-row{transition:background .2s;padding-inline:9px;border-radius:6px}
+.data-row:hover{background:rgba(255,255,255,.025)}
+.client-signout{transition:border-color .2s,color .2s,background .2s}
+.client-signout:hover{background:#24170f;box-shadow:0 0 22px rgba(255,118,43,.08)}
+@keyframes kvas-wire-travel{from{background-position:0 0,0 0,0 0,0 0}to{background-position:0 168px,0 168px,170px 0,-170px 0}}
+@keyframes kvas-scan{0%,12%{transform:translateY(0);opacity:0}25%{opacity:1}72%{opacity:.7}100%{transform:translateY(430vh);opacity:0}}
+@keyframes kvas-shell-enter{from{opacity:0;transform:translateY(12px) scale(.995);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes kvas-view-enter{from{opacity:0;transform:translate3d(0,12px,0);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes kvas-orbit{to{transform:rotate(335deg)}}
+@media(max-width:650px){
+ .client-dashboard:before{left:-55%;right:-55%;top:7%;opacity:.13;background-size:32px 32px,32px 32px,130px 130px,130px 130px}
+ .client-dashboard:after{height:22%;animation-duration:16s}
+ .welcome-banner{min-height:290px}
+ .client-stat:hover,.client-panel:hover,.catalog-card:hover,.download-tile:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .client-dashboard:before,.client-dashboard:after,.client-shell,.client-view.active,.wire-ring{animation:none!important}
+ .client-stat,.client-panel,.catalog-card,.download-tile,.client-nav-item,.store-cta{transition:none!important}
+}

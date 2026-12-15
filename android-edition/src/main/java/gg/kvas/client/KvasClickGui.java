@@ -88,13 +88,27 @@ public final class KvasClickGui extends Screen {
         for (int i = -12; i <= 12; i++) {
             int bottomX = width / 2 + i * 72;
             int topX = (int)(width / 2 + i * 13 + Math.sin(time + i * .2) * 5);
-            ctx.drawLine(topX, horizon, bottomX, height, 0x443F200F);
+            drawThinLine(ctx, topX, horizon, bottomX, height, 0x443F200F);
         }
         for (int j = 0; j < 17; j++) {
             double p = (j + (time * 2 % 1)) / 17.0;
             int yy = horizon + (int)(p * p * (height - horizon));
             int alpha = 18 + (int)(p * 32);
             ctx.drawHorizontalLine(0, width, yy, (alpha << 24) | 0x00FF7A18);
+        }
+    }
+
+    // DrawContext in Minecraft 1.21.4 has no drawLine method; render the diagonal as short filled segments.
+    private void drawThinLine(DrawContext ctx, int x1, int y1, int x2, int y2, int color) {
+        int steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
+        if (steps == 0) {
+            ctx.fill(x1, y1, x1 + 1, y1 + 1, color);
+            return;
+        }
+        for (int i = 0; i <= steps; i++) {
+            int x = x1 + (x2 - x1) * i / steps;
+            int y = y1 + (y2 - y1) * i / steps;
+            ctx.fill(x, y, x + 1, y + 1, color);
         }
     }
 

@@ -9,6 +9,7 @@
   const confirmWrap = $("confirmWrap");
   let mode = "signup";
   let client = null;
+  let pendingConfirmationEmail = "";
 
   function say(text, kind = "info") {
     if (!message) return;
@@ -134,12 +135,16 @@
         if (data.session && data.user) {
           await renderAccount(data.user);
         } else {
-          say("Registration request accepted. Check your email and confirm your address, then return here and sign in.", "success");
+          pendingConfirmationEmail = email;
+          $("resendConfirmation").hidden = false;
+          say("Registration request accepted. Check your inbox and spam folder. If no email arrives, the project email provider needs SMTP setup.", "success");
           form.reset();
         }
       } else {
         const { data, error } = await client.auth.signInWithPassword({ email, password });
         if (error) throw error;
+        pendingConfirmationEmail = "";
+        $("resendConfirmation").hidden = true;
         await renderAccount(data.user);
       }
     } catch (error) {
@@ -148,6 +153,21 @@
     } finally {
       submit.disabled = false;
       submit.innerHTML = mode === "signup" ? 'Create account <span>↗</span>' : 'Sign in <span>↗</span>';
+    }
+  });
+
+  $("resendConfirmation")?.addEventListener("click", async () => {
+    if (!client || !pendingConfirmationEmail) return;
+    const button = $("resendConfirmation");
+    button.disabled = true;
+    try {
+      const { error } = await client.auth.resend({ type: "signup", email: pendingConfirmationEmail });
+      if (error) throw error;
+      say("If the account is still awaiting confirmation, a new email request has been sent. Check spam as well.", "success");
+    } catch (error) {
+      say(error.message || "Could not resend the confirmation email.", "error");
+    } finally {
+      button.disabled = false;
     }
   });
 

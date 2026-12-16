@@ -19,7 +19,7 @@ import java.util.UUID;
 /** Module catalogue. Only entries marked implemented have live runtime handlers. */
 public final class KvasModules {
     private static final List<KvasModule> MODULES = new ArrayList<>();
-    private static KvasModule playerEsp, fullbright, coordinates, autoTool, zoom, fps;
+    private static KvasModule playerEsp, fullbright, coordinates, autoTool, zoom, fps, targetHud, armorHud;
     private static double previousGamma = -1;
     private static int auraDelay;
     private static final Map<UUID, Boolean> previousGlow = new HashMap<>();
@@ -35,6 +35,8 @@ public final class KvasModules {
         add("Auto Tool", "Selects the best hotbar tool for the targeted block while mining", "Player", true);
         add("Zoom", "Hold C to zoom the camera while this module is enabled", "Render", true);
         add("FPS", "Displays the current frame rate", "HUD", true);
+        add("Target HUD", "Shows the entity under your crosshair with health", "HUD", true);
+        add("Armor HUD", "Shows equipped armor durability", "HUD", true);
 
         String[][] catalogue = {
             {"Player", "Auto Tool", "Auto Totem", "Auto Armor", "Auto Eat", "Auto Respawn"},
@@ -58,6 +60,8 @@ public final class KvasModules {
         autoTool = find("Auto Tool");
         zoom = find("Zoom");
         fps = find("FPS");
+        targetHud = find("Target HUD");
+        armorHud = find("Armor HUD");
 
         ClientTickEvents.END_CLIENT_TICK.register(KvasModules::onTick);
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
@@ -69,6 +73,33 @@ public final class KvasModules {
             if (coordinates.enabled()) {
                 String xyz = String.format("XYZ: %.1f  %.1f  %.1f", client.player.getX(), client.player.getY(), client.player.getZ());
                 drawContext.drawTextWithShadow(client.textRenderer, xyz, 6, 6, 0xFFFF8A24);
+            }
+            if (targetHud.enabled() && client.crosshairTarget instanceof net.minecraft.util.hit.EntityHitResult hit) {
+                net.minecraft.entity.Entity entity = hit.getEntity();
+                if (entity instanceof net.minecraft.entity.LivingEntity living && living.isAlive()) {
+                    int width = 142, height = 52;
+                    int x = (client.getWindow().getScaledWidth() - width) / 2;
+                    int y = client.getWindow().getScaledHeight() - 92;
+                    drawContext.fill(x, y, x + width, y + height, 0xD91A1A1F);
+                    drawContext.fill(x, y, x + 3, y + height, 0xFFFF8A24);
+                    drawContext.drawTextWithShadow(client.textRenderer, living.getName(), x + 9, y + 7, 0xFFFFFFFF);
+                    float maxHealth = Math.max(1.0F, living.getMaxHealth());
+                    float ratio = MathHelper.clamp(living.getHealth() / maxHealth, 0.0F, 1.0F);
+                    drawContext.fill(x + 9, y + 25, x + width - 9, y + 31, 0xFF45454D);
+                    drawContext.fill(x + 9, y + 25, x + 9 + (int)((width - 18) * ratio), y + 31, 0xFF55D477);
+                    String health = String.format(java.util.Locale.ROOT, "%.1f / %.1f HP", living.getHealth(), maxHealth);
+                    drawContext.drawTextWithShadow(client.textRenderer, health, x + 9, y + 34, 0xFFEDEFF2);
+                }
+            }
+            if (armorHud.enabled()) {
+                int x = (client.getWindow().getScaledWidth() - 92) / 2;
+                int y = client.getWindow().getScaledHeight() - 42;
+                drawContext.fill(x - 5, y - 5, x + 87, y + 29, 0xA91A1A1F);
+                for (int i = 0; i < 4; i++) {
+                    net.minecraft.item.ItemStack stack = client.player.getInventory().getArmorStack(3 - i);
+                    drawContext.drawItem(stack, x + i * 22, y);
+                    drawContext.drawStackOverlay(client.textRenderer, stack, x + i * 22, y);
+                }
             }
         });
     }

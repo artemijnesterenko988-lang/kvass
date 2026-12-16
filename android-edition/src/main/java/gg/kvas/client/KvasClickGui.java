@@ -88,13 +88,13 @@ public final class KvasClickGui extends Screen {
         for (int i = -12; i <= 12; i++) {
             int bottomX = width / 2 + i * 72;
             int topX = (int)(width / 2 + i * 13 + Math.sin(time + i * .2) * 5);
-            drawThinLine(ctx, topX, horizon, bottomX, height, 0x443F200F);
+            drawThinLine(ctx, topX, horizon, bottomX, height, 0x66FFFFFF);
         }
         for (int j = 0; j < 17; j++) {
             double p = (j + (time * 2 % 1)) / 17.0;
             int yy = horizon + (int)(p * p * (height - horizon));
             int alpha = 18 + (int)(p * 32);
-            ctx.drawHorizontalLine(0, width, yy, (alpha << 24) | 0x00FF7A18);
+            ctx.drawHorizontalLine(0, width, yy, (alpha << 24) | 0x00FFFFFF);
         }
     }
 

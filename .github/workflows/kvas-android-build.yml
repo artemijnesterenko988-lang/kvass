@@ -32,17 +32,17 @@ jobs:
         working-directory: android-edition
         run: gradle build --no-daemon
 
-      - name: Build installation ZIP
+      - name: Build Modrinth modpack
         working-directory: android-edition
-        run: gradle kvasInstallBundle --no-daemon
+        run: gradle kvasMrpack --no-daemon
 
-      - name: Upload JAR and installation ZIP
+      - name: Upload JAR and Modrinth modpack
         uses: actions/upload-artifact@v4
         with:
           name: KVAS-Android-Edition-0.0.4
           path: |
             android-edition/build/libs/*-all.jar
             android-edition/build/libs/kvas-android-*.jar
-            android-edition/build/distributions/*.zip
+            android-edition/build/distributions/*.mrpack
           if-no-files-found: warn
           retention-days: 14

@@ -24,16 +24,41 @@ processResources {
     filesMatching("fabric.mod.json") { expand "version": project.version }
 }
 
-// A phone-friendly installation bundle. Fabric API is installed separately in the Fabric profile.
-tasks.register('kvasInstallBundle', Zip) {
-    dependsOn tasks.named('remapJar')
-    archiveFileName = "KVAS-Android-Edition-${project.version}-Fabric-1.21.4.zip"
-    destinationDirectory = layout.buildDirectory.dir('distributions')
-    into('mods') {
-        from(tasks.named('remapJar'))
+// Build a real Modrinth .mrpack for launchers that support Modrinth imports.
+def mrpackIndexDir = layout.buildDirectory.dir('generated/kvas-mrpack')
+
+tasks.register('generateKvasMrpackIndex') {
+    outputs.dir(mrpackIndexDir)
+    doLast {
+        def dir = mrpackIndexDir.get().asFile
+        dir.mkdirs()
+        def index = [
+            formatVersion: 1,
+            game: 'minecraft',
+            versionId: 'kvas-' + project.version + '-1.21.4',
+            name: 'KVAS Android Edition ' + project.version,
+            summary: 'KVAS client for Minecraft Java 1.21.4 on Fabric.',
+            files: [],
+            dependencies: [minecraft: project.minecraft_version, 'fabric-loader': project.loader_version]
+        ]
+        new File(dir, 'modrinth.index.json').text =
+            groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(index))
     }
-    into('') {
-        from('README_INSTALL_RU.txt')
+}
+
+tasks.register('kvasMrpack', Zip) {
+    dependsOn tasks.named('remapJar'), tasks.named('generateKvasMrpackIndex')
+    archiveFileName = 'KVAS-Android-Edition-' + project.version + '-1.21.4.mrpack'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(mrpackIndexDir)
+    into('overrides/mods') {
+        from(tasks.named('remapJar'))
+        from(configurations.modRuntimeClasspath) {
+            include { details ->
+                def f = details.file
+                f.name.endsWith('.jar') && f.name.toLowerCase().contains('fabric-api')
+            }
+        }
     }
 }
 

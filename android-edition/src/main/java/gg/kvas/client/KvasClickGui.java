@@ -39,7 +39,10 @@ public final class KvasClickGui extends Screen {
 
         drawBottle(ctx, panelX + 23, panelY + 17 + slide, 24, 44);
         ctx.drawText(textRenderer, "KVAS", panelX + 57, panelY + 23 + slide, WHITE, true);
-        ctx.drawText(textRenderer, "ANDROID EDITION", panelX + 58, panelY + 39 + slide, MUTED, false);
+        ctx.drawText(textRenderer, KvasLanguage.tr("ANDROID EDITION"), panelX + 58, panelY + 39 + slide, MUTED, false);
+        int langX = panelX + panelW - 55;
+        ctx.fill(langX - 7, panelY + 20 + slide, langX + 34, panelY + 43 + slide, 0xFF292C31);
+        ctx.drawText(textRenderer, KvasLanguage.isRussian() ? "RU" : "EN", langX + 5, panelY + 27 + slide, WHITE, true);
         ctx.drawText(textRenderer, "0.0.4  /  FABRIC 1.21.4", panelX + panelW - 145, panelY + 29 + slide, 0xFFBFC3C9, false);
         ctx.fill(panelX + 12, panelY + 75 + slide, panelX + panelW - 12, panelY + 76 + slide, 0x33FFFFFF);
 
@@ -53,15 +56,15 @@ public final class KvasClickGui extends Screen {
                 ctx.fill(sideX + 6, cy - 4 + slide, sideX + sideW - 6, cy + 15 + slide, 0xFF292C31);
                 ctx.fill(sideX + 6, cy - 4 + slide, sideX + 8, cy + 15 + slide, WHITE);
             }
-            ctx.drawText(textRenderer, CATEGORIES[i], sideX + 15, cy + slide, active ? WHITE : 0xFFADB2BA, false);
+            ctx.drawText(textRenderer, KvasLanguage.category(CATEGORIES[i]), sideX + 15, cy + slide, active ? WHITE : 0xFFADB2BA, false);
         }
-        ctx.drawText(textRenderer, "PROFILE", sideX + 13, panelY + panelH - 40 + slide, 0xFF747982, false);
+        ctx.drawText(textRenderer, KvasLanguage.tr("PROFILE"), sideX + 13, panelY + panelH - 40 + slide, 0xFF747982, false);
         ctx.drawText(textRenderer, "discriptionaly", sideX + 13, panelY + panelH - 26 + slide, WHITE, false);
 
         int contentX = sideX + sideW + 16;
         int contentRight = panelX + panelW - 24;
         int contentWidth = Math.max(100, contentRight - contentX);
-        ctx.drawText(textRenderer, selected.toUpperCase() + "  /  MODULES", contentX, sideY + 3 + slide, WHITE, true);
+        ctx.drawText(textRenderer, KvasLanguage.category(selected).toUpperCase() + "  /  " + KvasLanguage.tr("MODULES"), contentX, sideY + 3 + slide, WHITE, true);
         List<KvasModule> visible = KvasModules.all().stream().filter(m -> m.category().equals(selected)).toList();
         int ready = (int) visible.stream().filter(KvasModule::implemented).count();
         ctx.drawText(textRenderer, ready + " ACTIVE FEATURES  ·  " + visible.size() + " IN CATALOG", contentX, sideY + 17 + slide, MUTED, false);
@@ -80,8 +83,8 @@ public final class KvasClickGui extends Screen {
             if (y + cardH < startY || y > panelY + panelH - 28) continue;
             ctx.fill(x, y + slide, x + cardW, y + cardH + slide, CARD);
             ctx.fill(x, y + slide, x + cardW, y + 1 + slide, 0x22FFFFFF);
-            ctx.drawText(textRenderer, module.name(), x + 8, y + 7 + slide, module.implemented() ? WHITE : 0xFF8A8F97, true);
-            ctx.drawText(textRenderer, module.implemented() ? module.description() : "Implementation pending", x + 8, y + 23 + slide, 0xFF858B94, false);
+            ctx.drawText(textRenderer, KvasLanguage.moduleName(module.name()), x + 8, y + 7 + slide, module.implemented() ? WHITE : 0xFF8A8F97, true);
+            ctx.drawText(textRenderer, module.implemented() ? KvasLanguage.moduleDescription(module.name(), module.description()) : KvasLanguage.tr("Implementation pending"), x + 8, y + 23 + slide, 0xFF858B94, false);
             if (module.implemented()) {
                 int tx = x + cardW - 25;
                 ctx.fill(tx, y + 16 + slide, tx + 18, y + 25 + slide, module.enabled() ? 0xFFEDEFF2 : 0xFF44484F);
@@ -91,7 +94,7 @@ public final class KvasClickGui extends Screen {
             }
         }
         ctx.disableScissor();
-        ctx.drawText(textRenderer, "WHITE WIREFRAME  /  KVAS CLIENT", contentX, panelY + panelH - 22 + slide, 0xFF737982, false);
+        ctx.drawText(textRenderer, KvasLanguage.tr("WHITE WIREFRAME  /  KVAS CLIENT"), contentX, panelY + panelH - 22 + slide, 0xFF737982, false);
         super.render(ctx, mouseX, mouseY, delta);
     }
 
@@ -162,6 +165,12 @@ public final class KvasClickGui extends Screen {
 
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
         layout();
+        int langX = panelX + panelW - 55;
+        if (mouseX >= langX - 7 && mouseX <= langX + 34 && mouseY >= panelY + 20 && mouseY <= panelY + 43) {
+            KvasLanguage.toggle();
+            KvasConfig.save();
+            return true;
+        }
         int sideX = panelX + 12, sideW = 116;
         if (mouseX >= sideX && mouseX <= sideX + sideW && mouseY >= sideY && mouseY <= panelY + panelH - 50) {
             int gap = Math.max(19, Math.min(25, (panelH - 110) / CATEGORIES.length));
@@ -190,4 +199,5 @@ public final class KvasClickGui extends Screen {
         return true;
     }
     @Override public boolean shouldPause() { return false; }
+    @Override public boolean shouldCloseOnEsc() { return false; }
 }

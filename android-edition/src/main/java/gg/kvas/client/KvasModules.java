@@ -7,6 +7,8 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.block.BlockState;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,11 +19,12 @@ import java.util.UUID;
 /** Module catalogue. Only entries marked implemented have live runtime handlers. */
 public final class KvasModules {
     private static final List<KvasModule> MODULES = new ArrayList<>();
-    private static KvasModule killAura, playerEsp, fullbright, coordinates, autoSprint;
+    private static KvasModule killAura, playerEsp, fullbright, coordinates, autoSprint, autoTool, zoom, fps;
     private static double previousGamma = -1;
     private static int auraDelay;
     private static final Map<UUID, Boolean> previousGlow = new HashMap<>();
     private static Object lastWorld;
+    private static double previousFov = -1;
 
     private KvasModules() {}
 
@@ -31,6 +34,9 @@ public final class KvasModules {
         add("Fullbright", "Raises client world brightness", "Render", true);
         add("Coordinates", "Displays XYZ coordinates", "HUD", true);
         add("Auto Sprint", "Keeps sprint enabled while moving", "Movement", true);
+        add("Auto Tool", "Selects the best hotbar tool for the targeted block while mining", "Player", true);
+        add("Zoom", "Hold C to zoom the camera while this module is enabled", "Render", true);
+        add("FPS", "Displays the current frame rate", "HUD", true);
 
         String[][] catalogue = {
             {"Combat", "TriggerBot", "Aim Assist", "Criticals", "Auto Weapon", "Auto Shield", "Velocity", "Target Strafe", "Crystal Aura", "Auto Crystal", "Auto Anchor", "Auto Pot", "Auto Bow", "Auto Crossbow", "Auto Gapple", "Auto Web", "Auto Fireball", "Backtrack", "Hit Prediction", "Combo Counter", "Reach Display", "Combat Feedback", "Auto Weapon Switch", "Hit Sounds", "Auto Shield Break", "Auto Totem", "Auto Soup", "Aim Visualizer", "CPS Counter", "Target HUD"},
@@ -62,11 +68,17 @@ public final class KvasModules {
         fullbright = find("Fullbright");
         coordinates = find("Coordinates");
         autoSprint = find("Auto Sprint");
+        autoTool = find("Auto Tool");
+        zoom = find("Zoom");
+        fps = find("FPS");
 
         ClientTickEvents.END_CLIENT_TICK.register(KvasModules::onTick);
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             MinecraftClient client = MinecraftClient.getInstance();
             if (client.player == null || client.options.hudHidden) return;
+            if (fps.enabled()) {
+                drawContext.drawTextWithShadow(client.textRenderer, "FPS: " + client.getCurrentFps(), 6, 18, 0xFFEDEFF2);
+            }
             if (coordinates.enabled()) {
                 String xyz = String.format("XYZ: %.1f  %.1f  %.1f", client.player.getX(), client.player.getY(), client.player.getZ());
                 drawContext.drawTextWithShadow(client.textRenderer, xyz, 6, 6, 0xFFFF8A24);
@@ -94,6 +106,10 @@ public final class KvasModules {
             }
         }
         if (module == playerEsp && !module.enabled()) restoreGlow(client);
+        if (module == zoom && !module.enabled() && previousFov >= 0 && client.options != null) {
+            client.options.getFov().setValue((int) previousFov);
+            previousFov = -1;
+        }
         KvasConfig.save();
     }
 
@@ -101,6 +117,10 @@ public final class KvasModules {
         MinecraftClient client = MinecraftClient.getInstance();
         for (KvasModule module : MODULES) module.setEnabled(false);
         restoreGlow(client);
+        if (client.options != null && previousFov >= 0) {
+            client.options.getFov().setValue((int) previousFov);
+            previousFov = -1;
+        }
         if (client.options != null && previousGamma >= 0) {
             client.options.getGamma().setValue(previousGamma);
             previousGamma = -1;

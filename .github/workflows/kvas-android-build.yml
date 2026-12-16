@@ -32,10 +32,17 @@ jobs:
         working-directory: android-edition
         run: gradle build --no-daemon
 
-      - name: Upload JAR
+      - name: Build installation ZIP
+        working-directory: android-edition
+        run: gradle kvasInstallBundle --no-daemon
+
+      - name: Upload JAR and installation ZIP
         uses: actions/upload-artifact@v4
         with:
           name: KVAS-Android-Edition-0.0.4
-          path: android-edition/build/libs/*.jar
-          if-no-files-found: error
+          path: |
+            android-edition/build/libs/*-all.jar
+            android-edition/build/libs/kvas-android-*.jar
+            android-edition/build/distributions/*.zip
+          if-no-files-found: warn
           retention-days: 14

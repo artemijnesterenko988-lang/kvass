@@ -23,7 +23,7 @@ public class KvasClickGuiScreen extends Screen {
  int sw=Math.max(40,width-CX-122),lx=CX+sw+8;if(inside(mx,my,lx,12,102,24)){Translations.setLang(Translations.lang()==Lang.RU?Lang.EN:Lang.RU);return true;}
  int cw=width-12-CX-16,cy=CARDY;for(GuiModule m:visible()){if(inside(mx,my,CX+8,cy,cw,CARDH)){m.setEnabled(!m.isEnabled());return true;}cy+=CARDH+GAP;}return super.mouseClicked(mx,my,b);}
  public boolean charTyped(char c,int mods){if(Character.isISOControl(c))return false;search+=c;return true;}
- public boolean keyPressed(int key,int scan,int mods){if(key==org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT||key==org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE){close();return true;}if(key==259&&!search.isEmpty()){search=search.substring(0,search.length()-1);return true;}return super.keyPressed(key,scan,mods);}
+ public boolean keyPressed(int key,int scan,int mods){if(key==org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE){close();return true;}if(key==259&&!search.isEmpty()){search=search.substring(0,search.length()-1);return true;}return super.keyPressed(key,scan,mods);}
  private int tabY(int i){return TAB0+i*(TABH+TABG);}private List<GuiModule> visible(){String q=search.toLowerCase(Locale.ROOT);return modules.stream().filter(m->m.category().equals(selected)).filter(m->q.isEmpty()||m.nameKey().toLowerCase(Locale.ROOT).contains(q)).toList();}
  private static boolean inside(double x,double y,int a,int b,int w,int h){return x>=a&&x<a+w&&y>=b&&y<b+h;}
  private static float approach(Map<String,Float> map,String id,float target,float dt){float n=Anim.approach(map.getOrDefault(id,target),target,16,dt);map.put(id,n);return n;}

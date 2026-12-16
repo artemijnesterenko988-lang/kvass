@@ -4,6 +4,8 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.MathHelper;
+import gg.kvas.client.gui.Anim;
+import gg.kvas.client.gui.Wireframe;
 
 import java.util.List;
 
@@ -15,6 +17,8 @@ public final class KvasClickGui extends Screen {
     private static final String[] CATEGORIES = {"Combat", "Movement", "Player", "Visuals", "Render", "World", "Mining", "Automation", "Inventory", "HUD", "Network", "Chat", "Misc", "Customize", "KVAS"};
     private String selected = "Visuals";
     private long openedAt;
+    private final Anim animation = new Anim();
+    private final Wireframe wireframe = new Wireframe();
     private int panelX, panelY, panelW, panelH, sideY, scroll;
 
     public KvasClickGui() { super(Text.literal("KVAS Client")); }
@@ -32,14 +36,20 @@ public final class KvasClickGui extends Screen {
         layout();
         float appear = MathHelper.clamp((System.currentTimeMillis() - openedAt) / 240f, 0f, 1f);
         int slide = (int)((1f - appear) * 9);
-        renderWireframe(ctx);
+        ctx.fill(0, 0, width, height, 0xF5060709);
+        animation.tick();
+        ctx.enableScissor(panelX + 12, panelY + 12, panelX + panelW - 12, panelY + panelH - 12);
+        ctx.getMatrices().push();
+        ctx.getMatrices().translate(panelX + 12, panelY + 12, 0);
+        wireframe.draw(ctx, panelW - 24, panelH - 24, animation.dt());
+        ctx.getMatrices().pop();
+        ctx.disableScissor();
         ctx.fill(panelX, panelY + slide, panelX + panelW, panelY + panelH + slide, PANEL);
         ctx.fill(panelX + 1, panelY + 1 + slide, panelX + panelW - 1, panelY + 2 + slide, 0x55FFFFFF);
         ctx.fill(panelX + 12, panelY + 12 + slide, panelX + panelW - 12, panelY + 68 + slide, 0xFF101114);
 
-        drawBottle(ctx, panelX + 23, panelY + 17 + slide, 24, 44);
-        ctx.drawText(textRenderer, "KVAS", panelX + 57, panelY + 23 + slide, WHITE, true);
-        ctx.drawText(textRenderer, KvasLanguage.tr("ANDROID EDITION"), panelX + 58, panelY + 39 + slide, MUTED, false);
+        ctx.drawText(textRenderer, "KVAS", panelX + 24, panelY + 23 + slide, WHITE, true);
+        ctx.drawText(textRenderer, KvasLanguage.tr("ANDROID EDITION"), panelX + 25, panelY + 39 + slide, MUTED, false);
         int langX = panelX + panelW - 55;
         ctx.fill(langX - 7, panelY + 20 + slide, langX + 34, panelY + 43 + slide, 0xFF292C31);
         ctx.drawText(textRenderer, KvasLanguage.isRussian() ? "RU" : "EN", langX + 5, panelY + 27 + slide, WHITE, true);
@@ -96,71 +106,6 @@ public final class KvasClickGui extends Screen {
         ctx.disableScissor();
         ctx.drawText(textRenderer, KvasLanguage.tr("WHITE WIREFRAME  /  KVAS CLIENT"), contentX, panelY + panelH - 22 + slide, 0xFF737982, false);
         super.render(ctx, mouseX, mouseY, delta);
-    }
-
-    private void drawBottle(DrawContext ctx, int x, int y, int w, int h) {
-        int cx = x + w / 2;
-        ctx.fill(cx - 5, y, cx + 5, y + 7, 0xFFF4F4F2);
-        ctx.fill(cx - 7, y + 7, cx + 7, y + 10, 0xFFFFB45B);
-        ctx.fill(cx - 8, y + 10, cx + 8, y + 15, 0xFFF4F4F2);
-        ctx.fill(cx - 11, y + 15, cx + 11, y + 24, 0xFFF4F4F2);
-        ctx.fill(cx - 12, y + 22, cx + 12, y + 34, 0xFFFFE0B8);
-        ctx.fill(cx - 10, y + 33, cx + 10, y + 41, 0xFFFFA33A);
-        ctx.fill(cx - 7, y + 40, cx + 7, y + 44, 0xFFF4F4F2);
-        ctx.fill(cx - 9, y + 15, cx - 6, y + 40, 0xFFFFFFFF);
-    }
-
-    private void renderWireframe(DrawContext ctx) {
-        ctx.fill(0, 0, width, height, 0xF5060709);
-        int horizon = (int)(height * .53);
-        double t = System.currentTimeMillis() * 0.00018;
-        // Distant angular skyline and blocky silhouettes.
-        for (int i = -7; i <= 7; i++) {
-            int bx = width / 2 + i * 58;
-            int bh = 12 + (int)(Math.abs(Math.sin(i * 1.73)) * height * .13);
-            int bw = 22 + (int)(Math.abs(Math.cos(i * 2.1)) * 20);
-            int top = horizon - bh;
-            line(ctx, bx - bw / 2, top, bx + bw / 2, top, 0x77FFFFFF);
-            line(ctx, bx - bw / 2, top, bx - bw / 2, horizon, 0x66FFFFFF);
-            line(ctx, bx + bw / 2, top, bx + bw / 2, horizon, 0x66FFFFFF);
-            line(ctx, bx - bw / 2, horizon, bx + bw / 2, horizon, 0x66FFFFFF);
-            line(ctx, bx - bw / 2, top, bx, top - 7, 0x66FFFFFF);
-            line(ctx, bx, top - 7, bx + bw / 2, top, 0x66FFFFFF);
-        }
-        // Perspective terrain grid.
-        for (int i = -16; i <= 16; i++) {
-            int bottomX = width / 2 + i * 42;
-            int topX = (int)(width / 2 + i * 8 + Math.sin(t + i * .17) * 4);
-            line(ctx, topX, horizon, bottomX, height, 0x88FFFFFF);
-        }
-        for (int j = 0; j < 19; j++) {
-            double p = (j + (t * 1.8 % 1)) / 19.0;
-            int yy = horizon + (int)(p * p * (height - horizon));
-            int alpha = 24 + (int)(p * 45);
-            ctx.drawHorizontalLine(0, width, yy, (alpha << 24) | 0x00FFFFFF);
-        }
-        // A few wireframe tree-like silhouettes on both sides.
-        for (int side : new int[]{-1, 1}) {
-            for (int i = 0; i < 4; i++) {
-                int x = width / 2 + side * (width / 3 + i * 27);
-                int base = horizon + 4 + i * 5;
-                int top = base - 25 - (i % 3) * 9;
-                line(ctx, x, base, x, top, 0x99FFFFFF);
-                line(ctx, x, top, x - 10, top + 13, 0x77FFFFFF);
-                line(ctx, x, top, x + 10, top + 13, 0x77FFFFFF);
-                line(ctx, x - 10, top + 13, x + 10, top + 13, 0x77FFFFFF);
-            }
-        }
-    }
-
-    private void line(DrawContext ctx, int x1, int y1, int x2, int y2, int color) {
-        int steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
-        if (steps == 0) { ctx.fill(x1, y1, x1 + 1, y1 + 1, color); return; }
-        for (int i = 0; i <= steps; i++) {
-            int x = x1 + (x2 - x1) * i / steps;
-            int y = y1 + (y2 - y1) * i / steps;
-            ctx.fill(x, y, x + 1, y + 1, color);
-        }
     }
 
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {

@@ -168,6 +168,30 @@ public final class KvasModules {
             restoreGlow(client);
         }
 
+        if (zoom.enabled()) {
+            boolean pressed = org.lwjgl.glfw.GLFW.glfwGetKey(client.getWindow().getHandle(), org.lwjgl.glfw.GLFW.GLFW_KEY_C) == org.lwjgl.glfw.GLFW.GLFW_PRESS;
+            if (pressed && previousFov < 0) {
+                previousFov = client.options.getFov().getValue();
+                client.options.getFov().setValue(30);
+            } else if (!pressed && previousFov >= 0) {
+                client.options.getFov().setValue((int) previousFov);
+                previousFov = -1;
+            }
+        } else if (previousFov >= 0) {
+            client.options.getFov().setValue((int) previousFov);
+            previousFov = -1;
+        }
+        if (autoTool.enabled() && client.options.attackKey.isPressed() && client.crosshairTarget instanceof BlockHitResult hit) {
+            BlockState state = client.world.getBlockState(hit.getBlockPos());
+            int bestSlot = client.player.getInventory().selectedSlot;
+            float bestSpeed = client.player.getInventory().getStack(bestSlot).getMiningSpeedMultiplier(state);
+            for (int slot = 0; slot < 9; slot++) {
+                float speed = client.player.getInventory().getStack(slot).getMiningSpeedMultiplier(state);
+                if (speed > bestSpeed) { bestSpeed = speed; bestSlot = slot; }
+            }
+            client.player.getInventory().selectedSlot = bestSlot;
+        }
+
         if (!killAura.enabled()) return;
         if (auraDelay > 0) auraDelay--;
         PlayerEntity target = null;

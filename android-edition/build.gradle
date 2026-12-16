@@ -53,12 +53,14 @@ tasks.register('kvasMrpack', Zip) {
     from(mrpackIndexDir)
     into('overrides/mods') {
         from(tasks.named('remapJar'))
-        from(configurations.modRuntimeClasspath) {
-            include { details ->
-                def f = details.file
-                f.name.endsWith('.jar') && f.name.toLowerCase().contains('fabric-api')
-            }
-        }
+        from({
+            configurations.modRuntimeClasspath.resolvedConfiguration.resolvedArtifacts
+                .findAll { artifact ->
+                    artifact.moduleVersion.id.group == 'net.fabricmc.fabric-api' &&
+                    artifact.file.name.endsWith('.jar')
+                }
+                .collect { it.file }
+        })
     }
 }
 

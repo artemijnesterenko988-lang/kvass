@@ -24,16 +24,13 @@ processResources {
     filesMatching("fabric.mod.json") { expand "version": project.version }
 }
 
-// A phone-friendly installation bundle: KVAS plus every resolved Fabric API module.
+// A phone-friendly installation bundle. Fabric API is installed separately in the Fabric profile.
 tasks.register('kvasInstallBundle', Zip) {
     dependsOn tasks.named('remapJar')
     archiveFileName = "KVAS-Android-Edition-${project.version}-Fabric-1.21.4.zip"
     destinationDirectory = layout.buildDirectory.dir('distributions')
     into('mods') {
         from(tasks.named('remapJar'))
-        from(configurations.modRuntimeClasspath.filter { file ->
-            file.name.startsWith('fabric-api') && file.name.endsWith('.jar')
-        })
     }
     into('') {
         from('README_INSTALL_RU.txt')

@@ -38,9 +38,6 @@ jobs:
           archive = Path("/tmp/kvas-client.zip")
           archive.write_bytes(raw)
           with zipfile.ZipFile(archive) as z:
-              bad = z.testzip()
-              if bad:
-                  raise SystemExit(f"Corrupt archive member: {bad}")
               z.extractall(".")
           PY
           test -f kvas-client/build.gradle

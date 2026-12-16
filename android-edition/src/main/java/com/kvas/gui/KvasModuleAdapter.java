@@ -13,5 +13,5 @@ public final class KvasModuleAdapter implements GuiModule {
  public void setEnabled(boolean v){if(module.enabled()!=v)KvasModules.toggle(module);}
  public List<GuiSetting<?>> settings(){return List.of();}
  public static List<GuiModule> all(){return KvasModules.all().stream().map(KvasModuleAdapter::new).map(m->(GuiModule)m).toList();}
- public static List<String> categories(){return List.of("combat","movement","player","visuals","render","world","mining","automation","inventory","hud","network","chat","misc","customize","settings");}
+ public static List<String> categories(){return List.of("player","visuals","render","hud","customize","settings");}
 }

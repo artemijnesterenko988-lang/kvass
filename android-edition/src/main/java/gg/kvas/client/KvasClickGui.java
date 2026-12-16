@@ -8,7 +8,10 @@ import net.minecraft.util.math.MathHelper;
 import java.util.List;
 
 public final class KvasClickGui extends Screen {
-    private static final int ORANGE = 0xFFFF7A18, PANEL = 0xE9101216;
+    private static final int WHITE = 0xFFF4F5F7;
+    private static final int MUTED = 0xFF9BA0A8;
+    private static final int PANEL = 0xF20A0B0D;
+    private static final int CARD = 0xE817191D;
     private static final String[] CATEGORIES = {"Combat", "Movement", "Player", "Visuals", "Render", "World", "Mining", "Automation", "Inventory", "HUD", "Network", "Chat", "Misc", "Customize", "KVAS"};
     private String selected = "Visuals";
     private long openedAt;
@@ -18,93 +21,138 @@ public final class KvasClickGui extends Screen {
     @Override protected void init() { openedAt = System.currentTimeMillis(); scroll = 0; }
 
     private void layout() {
-        panelW = Math.min(760, Math.max(260, width - 12));
-        panelH = Math.min(560, Math.max(230, height - 12));
-        panelX = (width - panelW) / 2; panelY = (height - panelH) / 2; sideY = panelY + 62;
+        panelW = Math.min(790, Math.max(270, width - 18));
+        panelH = Math.min(570, Math.max(240, height - 18));
+        panelX = (width - panelW) / 2;
+        panelY = (height - panelH) / 2;
+        sideY = panelY + 82;
     }
 
     @Override public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         layout();
-        float appear = MathHelper.clamp((System.currentTimeMillis() - openedAt) / 220f, 0f, 1f);
-        int slide = (int)((1f - appear) * 10);
+        float appear = MathHelper.clamp((System.currentTimeMillis() - openedAt) / 240f, 0f, 1f);
+        int slide = (int)((1f - appear) * 9);
         renderWireframe(ctx);
         ctx.fill(panelX, panelY + slide, panelX + panelW, panelY + panelH + slide, PANEL);
-        ctx.fill(panelX, panelY + slide, panelX + 3, panelY + panelH + slide, ORANGE);
-        ctx.fill(panelX + 10, panelY + 10 + slide, panelX + panelW - 10, panelY + 49 + slide, 0xFF111419);
-        ctx.drawText(textRenderer, "KVAS", panelX + 20, panelY + 19 + slide, 0xFFFFFFFF, true);
-        ctx.drawText(textRenderer, "ANDROID EDITION  /  0.0.4", panelX + 67, panelY + 21 + slide, ORANGE, false);
+        ctx.fill(panelX + 1, panelY + 1 + slide, panelX + panelW - 1, panelY + 2 + slide, 0x55FFFFFF);
+        ctx.fill(panelX + 12, panelY + 12 + slide, panelX + panelW - 12, panelY + 68 + slide, 0xFF101114);
 
-        int sideX = panelX + 10, sideW = 91;
-        ctx.fill(sideX, sideY + slide, sideX + sideW, panelY + panelH - 10 + slide, 0xAA0C0E12);
-        int catGap = Math.max(18, Math.min(22, (panelH - 85) / CATEGORIES.length));
+        drawBottle(ctx, panelX + 23, panelY + 17 + slide, 24, 44);
+        ctx.drawText(textRenderer, "KVAS", panelX + 57, panelY + 23 + slide, WHITE, true);
+        ctx.drawText(textRenderer, "ANDROID EDITION", panelX + 58, panelY + 39 + slide, MUTED, false);
+        ctx.drawText(textRenderer, "0.0.4  /  FABRIC 1.21.4", panelX + panelW - 145, panelY + 29 + slide, 0xFFBFC3C9, false);
+        ctx.fill(panelX + 12, panelY + 75 + slide, panelX + panelW - 12, panelY + 76 + slide, 0x33FFFFFF);
+
+        int sideX = panelX + 12, sideW = 116;
+        ctx.fill(sideX, sideY + slide, sideX + sideW, panelY + panelH - 12 + slide, 0xA908090B);
+        int catGap = Math.max(19, Math.min(25, (panelH - 110) / CATEGORIES.length));
         for (int i = 0; i < CATEGORIES.length; i++) {
-            int cy = sideY + 5 + i * catGap;
+            int cy = sideY + 6 + i * catGap;
             boolean active = selected.equals(CATEGORIES[i]);
-            if (active) ctx.fill(sideX + 3, cy - 3 + slide, sideX + sideW - 3, cy + 14 + slide, 0x553F2515);
-            ctx.drawText(textRenderer, (active ? ">" : " ") + CATEGORIES[i], sideX + 7, cy + slide, active ? ORANGE : 0xFFB7BDC6, false);
+            if (active) {
+                ctx.fill(sideX + 6, cy - 4 + slide, sideX + sideW - 6, cy + 15 + slide, 0xFF292C31);
+                ctx.fill(sideX + 6, cy - 4 + slide, sideX + 8, cy + 15 + slide, WHITE);
+            }
+            ctx.drawText(textRenderer, CATEGORIES[i], sideX + 15, cy + slide, active ? WHITE : 0xFFADB2BA, false);
         }
+        ctx.drawText(textRenderer, "PROFILE", sideX + 13, panelY + panelH - 40 + slide, 0xFF747982, false);
+        ctx.drawText(textRenderer, "discriptionaly", sideX + 13, panelY + panelH - 26 + slide, WHITE, false);
 
-        int contentX = sideX + sideW + 10;
-        int contentRight = panelX + panelW - 12;
+        int contentX = sideX + sideW + 16;
+        int contentRight = panelX + panelW - 24;
         int contentWidth = Math.max(100, contentRight - contentX);
-        ctx.drawText(textRenderer, selected.toUpperCase() + "  /  MODULES", contentX, sideY + 1 + slide, 0xFFFFFFFF, true);
+        ctx.drawText(textRenderer, selected.toUpperCase() + "  /  MODULES", contentX, sideY + 3 + slide, WHITE, true);
         List<KvasModule> visible = KvasModules.all().stream().filter(m -> m.category().equals(selected)).toList();
         int ready = (int) visible.stream().filter(KvasModule::implemented).count();
-        ctx.drawText(textRenderer, ready + " READY  ·  " + visible.size() + " TOTAL", contentX, sideY + 14 + slide, 0xFF89929E, false);
+        ctx.drawText(textRenderer, ready + " ACTIVE FEATURES  ·  " + visible.size() + " IN CATALOG", contentX, sideY + 17 + slide, MUTED, false);
 
-        int gap = 5, cardW = Math.max(82, (contentWidth - gap) / 2), cardH = 36, rowStep = 40;
-        int startY = sideY + 34;
+        int gap = 7, cardW = Math.max(82, (contentWidth - gap) / 2), cardH = 43, rowStep = 48;
+        int startY = sideY + 42;
         int rows = (visible.size() + 1) / 2;
-        int viewH = panelY + panelH - 32 - startY;
+        int viewH = panelY + panelH - 38 - startY;
         int maxScroll = Math.max(0, rows * rowStep - viewH);
         scroll = MathHelper.clamp(scroll, 0, maxScroll);
-        ctx.enableScissor(contentX, startY + slide, contentRight, panelY + panelH - 27 + slide);
+        ctx.enableScissor(contentX, startY + slide, contentRight, panelY + panelH - 30 + slide);
         for (int i = 0; i < visible.size(); i++) {
             KvasModule module = visible.get(i);
             int col = i % 2, row = i / 2;
             int x = contentX + col * (cardW + gap), y = startY + row * rowStep - scroll;
-            if (y + cardH < startY || y > panelY + panelH - 25) continue;
-            int bg = module.implemented() ? 0xFF191D23 : 0xFF13161B;
-            ctx.fill(x, y + slide, x + cardW, y + cardH + slide, bg);
-            ctx.drawText(textRenderer, module.name(), x + 5, y + 5 + slide, module.implemented() ? 0xFFF0F1F3 : 0xFF858B94, true);
-            String state = module.implemented() ? (module.enabled() ? "ON" : "OFF") : "SOON";
-            int stateColor = !module.implemented() ? 0xFF747B85 : (module.enabled() ? ORANGE : 0xFF8A929D);
-            ctx.drawText(textRenderer, state, x + 5, y + 19 + slide, stateColor, false);
+            if (y + cardH < startY || y > panelY + panelH - 28) continue;
+            ctx.fill(x, y + slide, x + cardW, y + cardH + slide, CARD);
+            ctx.fill(x, y + slide, x + cardW, y + 1 + slide, 0x22FFFFFF);
+            ctx.drawText(textRenderer, module.name(), x + 8, y + 7 + slide, module.implemented() ? WHITE : 0xFF8A8F97, true);
+            ctx.drawText(textRenderer, module.implemented() ? module.description() : "Implementation pending", x + 8, y + 23 + slide, 0xFF858B94, false);
             if (module.implemented()) {
-                int tx = x + cardW - 20;
-                ctx.fill(tx, y + 7 + slide, tx + 14, y + 15 + slide, module.enabled() ? ORANGE : 0xFF454B55);
-                ctx.fill(tx + (module.enabled() ? 8 : 1), y + 9 + slide, tx + (module.enabled() ? 13 : 6), y + 13 + slide, 0xFFFFFFFF);
+                int tx = x + cardW - 25;
+                ctx.fill(tx, y + 16 + slide, tx + 18, y + 25 + slide, module.enabled() ? 0xFFEDEFF2 : 0xFF44484F);
+                ctx.fill(tx + (module.enabled() ? 10 : 2), y + 18 + slide, tx + (module.enabled() ? 16 : 8), y + 23 + slide, 0xFF17191D);
+            } else {
+                ctx.drawText(textRenderer, "SOON", x + cardW - 37, y + 8 + slide, 0xFF737982, false);
             }
         }
         ctx.disableScissor();
-        ctx.drawText(textRenderer, "READY = IMPLEMENTED   /   SOON = NOT IMPLEMENTED", contentX, panelY + panelH - 20 + slide, 0xFF747D88, false);
+        ctx.drawText(textRenderer, "WHITE WIREFRAME  /  KVAS CLIENT", contentX, panelY + panelH - 22 + slide, 0xFF737982, false);
         super.render(ctx, mouseX, mouseY, delta);
     }
 
+    private void drawBottle(DrawContext ctx, int x, int y, int w, int h) {
+        int cx = x + w / 2;
+        ctx.fill(cx - 5, y, cx + 5, y + 7, 0xFFF4F4F2);
+        ctx.fill(cx - 7, y + 7, cx + 7, y + 10, 0xFFFFB45B);
+        ctx.fill(cx - 8, y + 10, cx + 8, y + 15, 0xFFF4F4F2);
+        ctx.fill(cx - 11, y + 15, cx + 11, y + 24, 0xFFF4F4F2);
+        ctx.fill(cx - 12, y + 22, cx + 12, y + 34, 0xFFFFE0B8);
+        ctx.fill(cx - 10, y + 33, cx + 10, y + 41, 0xFFFFA33A);
+        ctx.fill(cx - 7, y + 40, cx + 7, y + 44, 0xFFF4F4F2);
+        ctx.fill(cx - 9, y + 15, cx - 6, y + 40, 0xFFFFFFFF);
+    }
+
     private void renderWireframe(DrawContext ctx) {
-        ctx.fill(0, 0, width, height, 0xE807090D);
-        double time = System.currentTimeMillis() * 0.00022;
-        int horizon = (int)(height * .48);
-        for (int i = -12; i <= 12; i++) {
-            int bottomX = width / 2 + i * 72;
-            int topX = (int)(width / 2 + i * 13 + Math.sin(time + i * .2) * 5);
-            drawThinLine(ctx, topX, horizon, bottomX, height, 0x66FFFFFF);
+        ctx.fill(0, 0, width, height, 0xF5060709);
+        int horizon = (int)(height * .53);
+        double t = System.currentTimeMillis() * 0.00018;
+        // Distant angular skyline and blocky silhouettes.
+        for (int i = -7; i <= 7; i++) {
+            int bx = width / 2 + i * 58;
+            int bh = 12 + (int)(Math.abs(Math.sin(i * 1.73)) * height * .13);
+            int bw = 22 + (int)(Math.abs(Math.cos(i * 2.1)) * 20);
+            int top = horizon - bh;
+            line(ctx, bx - bw / 2, top, bx + bw / 2, top, 0x77FFFFFF);
+            line(ctx, bx - bw / 2, top, bx - bw / 2, horizon, 0x66FFFFFF);
+            line(ctx, bx + bw / 2, top, bx + bw / 2, horizon, 0x66FFFFFF);
+            line(ctx, bx - bw / 2, horizon, bx + bw / 2, horizon, 0x66FFFFFF);
+            line(ctx, bx - bw / 2, top, bx, top - 7, 0x66FFFFFF);
+            line(ctx, bx, top - 7, bx + bw / 2, top, 0x66FFFFFF);
         }
-        for (int j = 0; j < 17; j++) {
-            double p = (j + (time * 2 % 1)) / 17.0;
+        // Perspective terrain grid.
+        for (int i = -16; i <= 16; i++) {
+            int bottomX = width / 2 + i * 42;
+            int topX = (int)(width / 2 + i * 8 + Math.sin(t + i * .17) * 4);
+            line(ctx, topX, horizon, bottomX, height, 0x88FFFFFF);
+        }
+        for (int j = 0; j < 19; j++) {
+            double p = (j + (t * 1.8 % 1)) / 19.0;
             int yy = horizon + (int)(p * p * (height - horizon));
-            int alpha = 18 + (int)(p * 32);
+            int alpha = 24 + (int)(p * 45);
             ctx.drawHorizontalLine(0, width, yy, (alpha << 24) | 0x00FFFFFF);
+        }
+        // A few wireframe tree-like silhouettes on both sides.
+        for (int side : new int[]{-1, 1}) {
+            for (int i = 0; i < 4; i++) {
+                int x = width / 2 + side * (width / 3 + i * 27);
+                int base = horizon + 4 + i * 5;
+                int top = base - 25 - (i % 3) * 9;
+                line(ctx, x, base, x, top, 0x99FFFFFF);
+                line(ctx, x, top, x - 10, top + 13, 0x77FFFFFF);
+                line(ctx, x, top, x + 10, top + 13, 0x77FFFFFF);
+                line(ctx, x - 10, top + 13, x + 10, top + 13, 0x77FFFFFF);
+            }
         }
     }
 
-    // DrawContext in Minecraft 1.21.4 has no drawLine method; render the diagonal as short filled segments.
-    private void drawThinLine(DrawContext ctx, int x1, int y1, int x2, int y2, int color) {
+    private void line(DrawContext ctx, int x1, int y1, int x2, int y2, int color) {
         int steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
-        if (steps == 0) {
-            ctx.fill(x1, y1, x1 + 1, y1 + 1, color);
-            return;
-        }
+        if (steps == 0) { ctx.fill(x1, y1, x1 + 1, y1 + 1, color); return; }
         for (int i = 0; i <= steps; i++) {
             int x = x1 + (x2 - x1) * i / steps;
             int y = y1 + (y2 - y1) * i / steps;
@@ -114,25 +162,22 @@ public final class KvasClickGui extends Screen {
 
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
         layout();
-        int sideX = panelX + 10, sideW = 91;
-        if (mouseX >= sideX && mouseX <= sideX + sideW && mouseY >= sideY && mouseY <= panelY + panelH - 10) {
-            int gap = Math.max(18, Math.min(22, (panelH - 85) / CATEGORIES.length));
+        int sideX = panelX + 12, sideW = 116;
+        if (mouseX >= sideX && mouseX <= sideX + sideW && mouseY >= sideY && mouseY <= panelY + panelH - 50) {
+            int gap = Math.max(19, Math.min(25, (panelH - 110) / CATEGORIES.length));
             int index = (int)((mouseY - sideY - 2) / gap);
             if (index >= 0 && index < CATEGORIES.length) { selected = CATEGORIES[index]; scroll = 0; }
             return true;
         }
-        int contentX = sideX + sideW + 10, contentRight = panelX + panelW - 12;
+        int contentX = sideX + sideW + 16, contentRight = panelX + panelW - 24;
         int contentWidth = Math.max(100, contentRight - contentX);
-        int cardW = Math.max(82, (contentWidth - 5) / 2), startY = sideY + 34;
+        int cardW = Math.max(82, (contentWidth - 7) / 2), startY = sideY + 42;
         List<KvasModule> visible = KvasModules.all().stream().filter(m -> m.category().equals(selected)).toList();
         int idx = 0;
         for (KvasModule module : visible) {
             int col = idx % 2, row = idx / 2;
-            int x = contentX + col * (cardW + 5), y = startY + row * 40 - scroll;
-            int clipTop = startY;
-            int clipBottom = panelY + panelH - 27;
-            if (y + 36 < clipTop || y > clipBottom) { idx++; continue; }
-            if (mouseX >= x && mouseX <= x + cardW && mouseY >= y && mouseY <= y + 36 && module.implemented()) {
+            int x = contentX + col * (cardW + 7), y = startY + row * 48 - scroll;
+            if (mouseX >= x && mouseX <= x + cardW && mouseY >= y && mouseY <= y + 43 && module.implemented()) {
                 KvasModules.toggle(module); return true;
             }
             idx++;
@@ -141,7 +186,7 @@ public final class KvasClickGui extends Screen {
     }
 
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        scroll = Math.max(0, scroll - (int)(verticalAmount * 32));
+        scroll = Math.max(0, scroll - (int)(verticalAmount * 36));
         return true;
     }
     @Override public boolean shouldPause() { return false; }

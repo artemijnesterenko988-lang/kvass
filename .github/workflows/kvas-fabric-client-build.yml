@@ -31,22 +31,36 @@ jobs:
 
       - name: Restore KVAS Client source
         run: |
-          base64 -d kvas-client-source.zip.base64 > /tmp/kvas-client.zip
-          unzip -q /tmp/kvas-client.zip -d .
+          python3 - <<'PY'
+          import base64, zipfile
+          from pathlib import Path
+          raw = base64.b64decode(Path("kvas-client-source.zip.base64").read_text().strip())
+          archive = Path("/tmp/kvas-client.zip")
+          archive.write_bytes(raw)
+          with zipfile.ZipFile(archive) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt archive member: {bad}")
+              z.extractall(".")
+          PY
           test -f kvas-client/build.gradle
           test -f kvas-client/src/main/resources/fabric.mod.json
+          grep -q 'HudRenderCallback' kvas-client/src/main/java/dev/kvas/KvasClient.java || sed -i '/import net.fabricmc.fabric.api.client.lifecycle.v1.ClientTickEvents;/a import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;' kvas-client/src/main/java/dev/kvas/KvasClient.java
 
       - name: Build Fabric client
         working-directory: kvas-client
-        run: gradle build --no-daemon
+        run: gradle build --no-daemon --stacktrace
 
       - name: Verify JAR
         working-directory: kvas-client
         run: |
           JAR=$(find build/libs -maxdepth 1 -type f -name 'kvas-client-*.jar' ! -name '*sources*' | head -n 1)
           test -n "$JAR"
+          unzip -t "$JAR"
           unzip -l "$JAR" | grep 'fabric.mod.json'
           unzip -l "$JAR" | grep 'dev/kvas/KvasClient.class'
+          unzip -l "$JAR" | grep 'TargetHudModule.class'
+          unzip -l "$JAR" | grep 'ArmorHudModule.class'
           sha256sum "$JAR"
 
       - name: Upload Fabric JAR

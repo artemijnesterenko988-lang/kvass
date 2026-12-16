@@ -23,6 +23,7 @@ public final class KvasConfig {
         Properties values = new Properties();
         try (Reader reader = Files.newBufferedReader(path)) {
             values.load(reader);
+            KvasLanguage.setLanguage(values.getProperty("language", "en"));
             for (KvasModule module : KvasModules.all()) {
                 if (!module.implemented()) continue;
                 String value = values.getProperty(module.configKey());
@@ -36,6 +37,7 @@ public final class KvasConfig {
     public static void save() {
         Path path = file();
         Properties values = new Properties();
+        values.setProperty("language", KvasLanguage.isRussian() ? "ru" : "en");
         for (KvasModule module : KvasModules.all()) {
             if (module.implemented()) values.setProperty(module.configKey(), Boolean.toString(module.enabled()));
         }

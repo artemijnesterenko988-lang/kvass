@@ -1,0 +1,58 @@
+name: Build KVAS Fabric Client
+
+on:
+  push:
+    branches: [ feature/kvas-fabric-client-huds ]
+    paths:
+      - ".github/workflows/kvas-fabric-client-build.yml"
+      - "kvas-client-source.zip.base64"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+
+      - name: Restore KVAS Client source
+        run: |
+          base64 -d kvas-client-source.zip.base64 > /tmp/kvas-client.zip
+          unzip -q /tmp/kvas-client.zip -d .
+          test -f kvas-client/build.gradle
+          test -f kvas-client/src/main/resources/fabric.mod.json
+
+      - name: Build Fabric client
+        working-directory: kvas-client
+        run: gradle build --no-daemon
+
+      - name: Verify JAR
+        working-directory: kvas-client
+        run: |
+          JAR=$(find build/libs -maxdepth 1 -type f -name 'kvas-client-*.jar' ! -name '*sources*' | head -n 1)
+          test -n "$JAR"
+          unzip -l "$JAR" | grep 'fabric.mod.json'
+          unzip -l "$JAR" | grep 'dev/kvas/KvasClient.class'
+          sha256sum "$JAR"
+
+      - name: Upload Fabric JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: KVAS-Fabric-Client-1.21.4
+          path: kvas-client/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
